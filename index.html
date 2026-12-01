@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Père Noël Secret — Tirage au Sort</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b1d19;
+      --bg-card: rgba(255, 255, 255, 0.96);
+      --red-primary: #b91c1c;
+      --red-hover: #991b1b;
+      --green-deep: #14532d;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #163a31 0%, var(--bg-dark) 75%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Flocons de neige subtils */
+    .snowflakes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.28);
+      font-size: 1rem;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); }
+      100% { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 32px 26px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.15);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef2f2;
+      color: var(--red-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #fecaca;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 2.5rem;
+      line-height: 1.1;
+      color: var(--red-primary);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #fff;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--red-primary);
+      box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.12);
+    }
+
+    .hint-box {
+      background: var(--gold-light);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #dc2626 0%, var(--red-primary) 100%);
+      color: #fff;
+      box-shadow: 0 10px 20px -5px rgba(185, 28, 28, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #b91c1c 0%, var(--red-hover) 100%);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: var(--text-main);
+      margin-top: 12px;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    .btn-chip {
+      width: auto;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      background: #fff;
+      border: 1.5px solid var(--red-primary);
+      color: var(--red-primary);
+      border-radius: 999px;
+      margin: 4px;
+    }
+
+    .btn-chip:hover {
+      background: var(--red-primary);
+      color: #fff;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.error {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .feedback.choice {
+      display: block;
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    /* Écrans */
+    .screen {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Paquet cadeau intermédiaire */
+    .gift-box {
+      margin: 22px auto;
+      padding: 26px 18px;
+      background: linear-gradient(145deg, #14532d, #0f3d21);
+      color: #fff;
+      border-radius: 20px;
+      border: 2px dashed rgba(253, 224, 71, 0.5);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gift-box:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 30px rgba(20, 83, 45, 0.35);
+    }
+
+    .gift-emoji {
+      font-size: 3.4rem;
+      display: block;
+      margin-bottom: 10px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Résultat */
+    .result-box {
+      margin: 20px 0;
+      padding: 26px 20px;
+      background: linear-gradient(135deg, #fef2f2 0%, #fffbeb 100%);
+      border: 2px solid #fca5a5;
+      border-radius: 20px;
+    }
+
+    .result-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .result-name {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 2.8rem;
+      color: var(--green-deep);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .secret-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Options organisateur discrètes */
+    .admin-toggle {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .admin-toggle button {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
+    }
+
+    .admin-toggle button:hover {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .admin-panel {
+      display: none;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    .admin-panel.open {
+      display: block;
+    }
+
+    .admin-panel h3 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-small {
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    .copy-status {
+      font-size: 0.8rem;
+      color: var(--green-deep);
+      font-weight: 600;
+      margin-top: 6px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="snowflakes" id="snowflakes"></div>
+
+  <main class="container">
+    <div class="card">
+      <!-- ÉCRAN 1 : SAISIE DU PRÉNOM -->
+      <section id="screen-input" class="screen active">
+        <div class="badge">🎄 Édition Famille</div>
+        <h1>Père Noël Secret</h1>
+        <p class="subtitle">Entre ton prénom ci-dessous pour découvrir à qui tu vas offrir un cadeau cette année.</p>
+
+        <form id="lookup-form" autocomplete="off">
+          <div class="input-group">
+            <label for="name-input">Ton prénom</label>
+            <input type="text" id="name-input" placeholder="Ex : Antonin, Tiphaine, Marceau..." required />
+          </div>
+
+          <div class="hint-box">
+            <strong>Petit rappel :</strong> Comme il y a deux Élise, merci d'indiquer <strong>Elisec</strong> ou <strong>Eliseb</strong> selon votre lettre attribuée.
+          </div>
+
+          <button type="submit" class="btn btn-primary">Voir mon tirage 🎁</button>
+        </form>
+
+        <div id="feedback" class="feedback"></div>
+      </section>
+
+      <!-- ÉCRAN 2 : CONFIRMATION AVANT RÉVÉLATION -->
+      <section id="screen-ready" class="screen">
+        <div class="badge">🤫 Confidentialité</div>
+        <h1 id="welcome-title">Bonjour !</h1>
+        <p class="subtitle">Assure-toi que personne ne regarde par-dessus ton épaule avant d'ouvrir ton enveloppe.</p>
+
+        <div class="gift-box" id="open-gift-btn" role="button" tabindex="0">
+          <span class="gift-emoji">🎁</span>
+          <strong>Appuie ici pour ouvrir ton tirage</strong>
+          <div style="font-size: 0.82rem; opacity: 0.85; margin-top: 4px;">Révélation immédiate</div>
+        </div>
+
+        <button type="button" class="btn btn-secondary" id="back-from-ready">Ce n'est pas moi</button>
+      </section>
+
+      <!-- ÉCRAN 3 : RÉSULTAT -->
+      <section id="screen-result" class="screen">
+        <div class="badge">✨ Mission Secrète</div>
+        <h1>Chut, c'est secret !</h1>
+        <p class="subtitle" id="giver-reminder">Tu offres un cadeau à :</p>
+
+        <div class="result-box">
+          <div class="result-label">Ton Père Noël Secret est pour</div>
+          <div class="result-name" id="recipient-name">—</div>
+          <p class="secret-note">Fais une capture d'écran ou note-le bien, puis cache l'écran !</p>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="hide-result-btn">Cacher / Passer au suivant 🔒</button>
+      </section>
+    </div>
+
+    <!-- PANNEAU ORGANISATEUR DISCRET -->
+    <div class="admin-toggle">
+      <button type="button" id="toggle-admin">Options organisateur</button>
+    </div>
+
+    <div class="admin-panel" id="admin-panel">
+      <h3>⚙️ Gestion du tirage</h3>
+      <p id="seed-info" style="color: #4b5563; line-height: 1.4;"></p>
+      <div class="admin-actions">
+        <button type="button" class="btn btn-primary btn-small" id="copy-link-btn">📋 Copier le lien de ce tirage à partager</button>
+        <button type="button" class="btn btn-secondary btn-small" id="new-seed-btn">🔄 Générer un nouveau tirage</button>
+      </div>
+      <div class="copy-status" id="copy-status">✅ Lien copié ! Envoie-le tel quel à tous les participants.</div>
+    </div>
+  </main>
+
+  <script>
+    // Configuration des 8 familles (jamais affichée à l'écran)
+    const FAMILIES = [
+      ["David", "Elisec", "Arthur", "Eliott"],
+      ["Eva", "Olivier", "Adèle", "Elina"],
+      ["Tiphaine", "Noé", "Quentin", "Octave", "Maxime"],
+      ["Aude", "Antonin", "Gabin", "Paola"],
+      ["Tanguy", "Clémence", "Emma"],
+      ["Jean-Luc", "Laurence"],
+      ["Jean-Jacques", "Christelle", "Eliseb", "Etienne", "Marceau"],
+      ["Isabelle", "Régis"]
+    ];
+
+    const DEFAULT_SEED = 20261225;
+
+    // Construire la liste plate des participants avec leur index de famille
+    const PARTICIPANTS = [];
+    FAMILIES.forEach((members, familyIndex) => {
+      members.forEach(name => {
+        PARTICIPANTS.push({ name, familyIndex });
+      });
+    });
+
+    // Normalisation tolérante aux accents, tirets et majuscules
+    function normalize(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[\s\-_]+/g, "");
+    }
+
+    // Générateur pseudo-aléatoire déterministe (Mulberry32)
+    function createRng(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Algorithme de couplage bijectif inter-familles (29 personnes)
+    function generateAssignments(seed) {
+      const n = PARTICIPANTS.length;
+      let attempt = 0;
+
+      while (attempt < 5000) {
+        const rng = createRng(seed + attempt * 7919);
+        const receivers = Array.from({ length: n }, (_, i) => i);
+
+        // Mélange de Fisher-Yates
+        for (let i = n - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [receivers[i], receivers[j]] = [receivers[j], receivers[i]];
+        }
+
+        // Vérification stricte : aucune personne ne pioche quelqu'un de sa propre famille
+        let valid = true;
+        for (let i = 0; i < n; i++) {
+          if (PARTICIPANTS[i].familyIndex === PARTICIPANTS[receivers[i]].familyIndex) {
+            valid = false;
+            break;
+          }
+        }
+
+        if (valid) {
+          const map = new Map();
+          for (let i = 0; i < n; i++) {
+            map.set(PARTICIPANTS[i].name, PARTICIPANTS[receivers[i]].name);
+          }
+          return map;
+        }
+        attempt++;
+      }
+      throw new Error("Impossible de générer un tirage valide.");
+    }
+
+    // Gestion de la graine (seed) via l'URL
+    function getSeedFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get("seed");
+      if (raw && /^\d+$/.test(raw)) {
+        return parseInt(raw, 10);
+      }
+      return DEFAULT_SEED;
+    }
+
+    let currentSeed = getSeedFromUrl();
+    let assignments = generateAssignments(currentSeed);
+    let selectedGiver = null;
+
+    // Éléments du DOM
+    const screenInput = document.getElementById("screen-input");
+    const screenReady = document.getElementById("screen-ready");
+    const screenResult = document.getElementById("screen-result");
+    const nameInput = document.getElementById("name-input");
+    const feedback = document.getElementById("feedback");
+
+    function showScreen(screen) {
+      [screenInput, screenReady, screenResult].forEach(s => s.classList.remove("active"));
+      screen.classList.add("active");
+    }
+
+    function selectParticipant(name) {
+      selectedGiver = name;
+      feedback.className = "feedback";
+      feedback.innerHTML = "";
+      document.getElementById("welcome-title").textContent = `Bonjour ${name} !`;
+      showScreen(screenReady);
+    }
+
+    // Recherche du participant
+    document.getElementById("lookup-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const rawVal = nameInput.value.trim();
+      const normVal = normalize(rawVal);
+
+      if (!normVal) return;
+
+      // Cas particulier : "Elise" ou "Élise" sans précision
+      if (normVal === "elise") {
+        feedback.className = "feedback choice";
+        feedback.innerHTML = `
+          <div style="margin-bottom: 8px;">Il y a deux Élise dans la famille ! Laquelle es-tu ?</div>
+          <button type="button" class="btn btn-chip" onclick="selectParticipant('Elisec')">Elisec</button>
+          <button type="button" class="btn btn-chip" onclick="selectParticipant('Eliseb')">Eliseb</button>
+        `;
+        return;
+      }
+
+      // Recherche exacte (normalisée)
+      const exactMatch = PARTICIPANTS.find(p => normalize(p.name) === normVal);
+      if (exactMatch) {
+        selectParticipant(exactMatch.name);
+        return;
+      }
+
+      // Suggestions proches en cas de faute de frappe
+      const suggestions = PARTICIPANTS.filter(p => {
+        const np = normalize(p.name);
+        return np.startsWith(normVal.slice(0, 3)) || np.includes(normVal);
+      });
+
+      if (suggestions.length > 0) {
+        feedback.className = "feedback choice";
+        const buttons = suggestions
+          .map(s => `<button type="button" class="btn btn-chip" onclick="selectParticipant('${s.name}')">${s.name}</button>`)
+          .join("");
+        feedback.innerHTML = `<div style="margin-bottom: 8px;">Prénom non reconnu exactement. Voulais-tu dire :</div>${buttons}`;
+      } else {
+        feedback.className = "feedback error";
+        feedback.textContent = "Ce prénom ne figure pas dans la liste des participants. Vérifie l'orthographe (ex : Jean-Luc, Jean-Jacques, Elisec, Eliseb).";
+      }
+    });
+
+    // Ouverture du cadeau
+    function revealGift() {
+      if (!selectedGiver) return;
+      const recipient = assignments.get(selectedGiver);
+      document.getElementById("giver-reminder").textContent = `${selectedGiver}, tu offres un cadeau à :`;
+      document.getElementById("recipient-name").textContent = recipient;
+      showScreen(screenResult);
+    }
+
+    document.getElementById("open-gift-btn").addEventListener("click", revealGift);
+    document.getElementById("open-gift-btn").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") revealGift();
+    });
+
+    // Réinitialisation complète
+    function resetAll() {
+      selectedGiver = null;
+      nameInput.value = "";
+      feedback.className = "feedback";
+      feedback.innerHTML = "";
+      showScreen(screenInput);
+    }
+
+    document.getElementById("back-from-ready").addEventListener("click", resetAll);
+    document.getElementById("hide-result-btn").addEventListener("click", resetAll);
+
+    // Options organisateur
+    const adminPanel = document.getElementById("admin-panel");
+    const seedInfo = document.getElementById("seed-info");
+    const copyStatus = document.getElementById("copy-status");
+
+    function updateAdminInfo() {
+      seedInfo.textContent = `Tirage actif n°${currentSeed} • ${PARTICIPANTS.length} participants répartis en ${FAMILIES.length} familles (aucun tirage intra-famille).`;
+    }
+
+    document.getElementById("toggle-admin").addEventListener("click", () => {
+      adminPanel.classList.toggle("open");
+      updateAdminInfo();
+    });
+
+    document.getElementById("new-seed-btn").addEventListener("click", () => {
+      currentSeed = Math.floor(100000 + Math.random() * 900000);
+      assignments = generateAssignments(currentSeed);
+      const url = new URL(window.location.href);
+      url.searchParams.set("seed", currentSeed);
+      window.history.replaceState({}, "", url);
+      updateAdminInfo();
+      copyStatus.style.display = "none";
+      resetAll();
+    });
+
+    document.getElementById("copy-link-btn").addEventListener("click", async () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set("seed", currentSeed);
+      try {
+        await navigator.clipboard.writeText(url.toString());
+        copyStatus.style.display = "block";
+      } catch {
+        prompt("Copie ce lien pour le partager :", url.toString());
+      }
+    });
+
+    // Génération des flocons décoratifs
+    const snowContainer = document.getElementById("snowflakes");
+    for (let i = 0; i < 22; i++) {
+      const flake = document.createElement("div");
+      flake.className = "snowflake";
+      flake.textContent = "❄";
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.animationDuration = 6 + Math.random() * 8 + "s";
+      flake.style.animationDelay = Math.random() * 5 + "s";
+      flake.style.fontSize = 0.7 + Math.random() * 0.9 + "rem";
+      snowContainer.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
